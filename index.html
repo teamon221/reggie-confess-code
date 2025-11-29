@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #764ba2;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .stage {
+            display: none;
+        }
+
+        .stage.active {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .question {
+            font-size: 1.3em;
+            color: #333;
+            margin: 20px 0 30px;
+            font-weight: 600;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 1em;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(118, 75, 162, 0.3);
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(118, 75, 162, 0.5);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        button.no-btn {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            position: relative;
+        }
+
+        button.no-btn:hover {
+            box-shadow: 0 6px 16px rgba(255, 107, 107, 0.5);
+        }
+
+        .emoji {
+            font-size: 4em;
+            margin: 20px 0;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .progress {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .final-message {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .heart-container {
+            position: fixed;
+            pointer-events: none;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            animation: floatUp 4s ease-in forwards;
+            font-size: 30px;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        .celebration {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="heart-container" id="heartContainer"></div>
+    
+    <div class="container">
+        <div class="card">
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- Stage 1 -->
+            <div class="stage active" id="stage1">
+                <div class="emoji">👋</div>
+                <h1>Hey there!</h1>
+                <p class="question">Can I ask you something important?</p>
+                <div class="button-grid">
+                    <button onclick="nextStage(2)">Sure! 😊</button>
+                    <button onclick="nextStage(2)">Of course!</button>
+                    <button onclick="nextStage(2)">Yes! 💫</button>
+                    <button onclick="nextStage(2)">Go ahead!</button>
+                </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="stage" id="stage2">
+                <div class="emoji">🤔</div>
+                <h1>Quick question...</h1>
+                <p class="question">Do you believe in love at first sight?</p>
+                <div class="button-grid">
+                    <button onclick="nextStage(3)">Yes! 💕</button>
+                    <button onclick="nextStage(3)">Maybe 🤷</button>
+                    <button onclick="nextStage(3)">Not sure 😅</button>
+                    <button onclick="nextStage(3)">Tell me more!</button>
+                </div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="stage" id="stage3">
+                <div class="emoji">😊</div>
+                <h1>Interesting...</h1>
+                <p class="question">What do you value most in someone?</p>
+                <div class="button-grid">
+                    <button onclick="nextStage(4)">Kindness ❤️</button>
+                    <button onclick="nextStage(4)">Humor 😄</button>
+                    <button onclick="nextStage(4)">Honesty 🙌</button>
+                    <button onclick="nextStage(4)">Intelligence 🧠</button>
+                    <button onclick="nextStage(4)">All of these! ✨</button>
+                </div>
+            </div>
+
+            <!-- Stage 4 -->
+            <div class="stage" id="stage4">
+                <div class="emoji">💭</div>
+                <h1>One more thing...</h1>
+                <p class="question">How would you react if someone confessed to you?</p>
+                <div class="button-grid">
+                    <button onclick="nextStage(5)">I'd be flattered 😊</button>
+                    <button onclick="nextStage(5)">I'd be surprised! 😮</button>
+                    <button onclick="nextStage(5)">I'd be happy! 💖</button>
+                    <button onclick="nextStage(5)">Depends who... 🤔</button>
+                </div>
+            </div>
+
+            <!-- Stage 5 -->
+            <div class="stage" id="stage5">
+                <div class="emoji">😳</div>
+                <h1>Okay, here goes...</h1>
+                <p class="question">I really like you. Will you give me a chance?</p>
+                <div class="button-grid">
+                    <button onclick="handleYes()">YES! 💕</button>
+                    <button onclick="handleYes()">Absolutely! 😊</button>
+                    <button onclick="handleYes()">Of course! 💖</button>
+                    <button class="no-btn" id="noBtn" onclick="moveNoButton(event)">No</button>
+                </div>
+            </div>
+
+            <!-- Final Stage -->
+            <div class="stage" id="stageFinal">
+                <div class="celebration">🎉💕🎊</div>
+                <h1>You made my day! 💖</h1>
+                <div class="final-message">
+                    <p>I'm so happy right now! 😊</p>
+                    <p style="margin-top: 15px;">You're amazing, and I can't wait to create wonderful memories together!</p>
+                    <p style="margin-top: 15px;">Thank you for giving me a chance! 💝</p>
+                </div>
+                <div class="emoji">🥰</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStage = 1;
+        const totalStages = 5;
+
+        function updateProgress() {
+            const progress = (currentStage / totalStages) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function nextStage(stage) {
+            document.getElementById('stage' + currentStage).classList.remove('active');
+            currentStage = stage;
+            document.getElementById('stage' + stage).classList.add('active');
+            updateProgress();
+        }
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = ['💖', '💕', '💗', '💓', '💝', '❤️'][Math.floor(Math.random() * 6)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = '100%';
+            document.getElementById('heartContainer').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+
+        function handleYes() {
+            document.getElementById('stage5').classList.remove('active');
+            document.getElementById('stageFinal').classList.add('active');
+            document.getElementById('progressBar').style.width = '100%';
+
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createFloatingHeart();
+                }, i * 100);
+            }
+
+            setInterval(createFloatingHeart, 300);
+        }
+
+        function moveNoButton(event) {
+            event.preventDefault();
+            const btn = document.getElementById('noBtn');
+            const maxX = window.innerWidth - btn.offsetWidth - 100;
+            const maxY = window.innerHeight - btn.offsetHeight - 100;
+            
+            const newX = Math.random() * Math.min(maxX, 300) - 150;
+            const newY = Math.random() * Math.min(maxY, 300) - 150;
+            
+            btn.style.position = 'relative';
+            btn.style.left = newX + 'px';
+            btn.style.top = newY + 'px';
+        }
+
+        updateProgress();
+    </script>
+</body>
+</html>
